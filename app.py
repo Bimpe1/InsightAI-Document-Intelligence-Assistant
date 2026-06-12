@@ -133,10 +133,13 @@ if uploaded_files:
         st.success(answer)
         st.subheader("Sources")
 
+        sources = set()
+
         for result in results:
-            st.write(
-                f"📄 {result['source']}"
-            )
+            sources.add(result["source"])
+
+        for source in sources:
+            st.write(f"📄 {source}")
 
         st.subheader("Most Relevant Results")
 
